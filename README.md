@@ -5,8 +5,6 @@ en el mes y en qué se te va el dinero.
 
 ![Captura de la app](docs/screenshot.jpg)
 
-Demo: _pendiente_
-
 ## Qué hace
 
 - Registra ingresos y gastos con descripción, monto, fecha y categoría.
