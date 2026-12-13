@@ -2,7 +2,7 @@ import { formatMoney } from '../utils/finance.js';
 
 export default function TransactionList({ transactions, onDelete }) {
   if (!transactions.length) {
-    return <p className="empty">No hay movimientos todavía. ¡Agrega el primero! ✍️</p>;
+    return <p className="empty">Todavía no hay movimientos en este periodo.</p>;
   }
 
   const sorted = [...transactions].sort((a, b) => b.date.localeCompare(a.date));
@@ -17,7 +17,7 @@ export default function TransactionList({ transactions, onDelete }) {
           </div>
           <div className="list__right">
             <span className={t.type}>{t.type === 'income' ? '+' : '−'}{formatMoney(t.amount)}</span>
-            <button className="btn btn--icon btn--small" onClick={() => onDelete(t.id)} aria-label={`Eliminar ${t.description}`}>✕</button>
+            <button className="btn btn--icon btn--small" onClick={() => onDelete(t.id)} aria-label={`Eliminar ${t.description}`}>Eliminar</button>
           </div>
         </li>
       ))}

@@ -1,65 +1,28 @@
-# 💰 Mis Finanzas — Control de gastos
+# Mis Finanzas
 
-Aplicación web para registrar **ingresos y gastos personales**, ver el balance del mes y saber en qué categorías se va el dinero.
-Hecha con **React 19 y Vite**, sin librerías extra: el gráfico, el tema oscuro y el guardado de datos están programados desde cero.
+App web para llevar las cuentas personales: anotas lo que entra y lo que sale, y te dice cuánto te queda
+en el mes y en qué se te va el dinero.
 
-> *Personal expense tracker built with React and Vite: monthly balance, spending by category, CSV export and dark mode.*
+![Captura de la app](docs/screenshot.jpg)
 
-🔗 **Demo en vivo:** _próximamente (Vercel)_
+Demo: _pendiente_
 
----
+## Qué hace
 
-## ✨ Funcionalidades
+- Registra ingresos y gastos con descripción, monto, fecha y categoría.
+- Muestra el total de ingresos, gastos y el balance.
+- Muestra un gráfico de gastos por categoría con porcentajes.
+- Filtra por mes y por tipo de movimiento.
+- Exporta a CSV, que se abre bien en Excel con tildes incluidas gracias al BOM de UTF-8.
+- Tiene tema claro y oscuro.
 
-- ➕ Registrar ingresos y gastos con descripción, monto, fecha y categoría
-- ⚖️ Resumen de **ingresos, gastos y balance**
-- 📊 **Gráfico de gastos por categoría** con porcentajes, hecho solo con CSS
-- 📅 Filtro por mes y por tipo de movimiento
-- ⬇️ **Exportar a CSV** para abrirlo en Excel o Power BI
-- 💾 Los datos se guardan en el navegador (`localStorage`)
-- 🌙 Tema claro y oscuro
-- 📱 Diseño adaptable a celulares
-- ✅ Validación del formulario con mensajes claros
+Los datos se guardan en el `localStorage` del navegador. No hay servidor ni cuentas de usuario.
 
-## 🛠️ Tecnologías
+## Stack
 
-| Área | Herramienta |
-|---|---|
-| UI | React 19 (componentes funcionales y hooks) |
-| Empaquetador | Vite |
-| Estilos | CSS con variables (temas) |
-| Pruebas | Test runner nativo de Node (`node:test`) |
-| Despliegue | Vercel |
+React 19 y Vite. No usa librerías de gráficos ni de estilos: el gráfico de barras es CSS.
 
-## 🧠 Conceptos de React aplicados
-
-- **Componentes reutilizables** con props (`Summary`, `TransactionForm`, `TransactionList`, `CategoryChart`)
-- **Hook personalizado** `useLocalStorage`: funciona como `useState`, pero guarda los datos en el navegador
-- **`useMemo`** para no repetir cálculos cuando los datos no cambian
-- **Formularios controlados** y estado derivado
-- **Lógica separada de la interfaz**: los cálculos están en `src/utils/finance.js` como funciones puras, fáciles de probar
-
-## 📁 Estructura
-
-```
-src/
-├── main.jsx               # Punto de entrada
-├── App.jsx                # Estado principal y composición de la app
-├── useLocalStorage.js     # Hook para guardar datos en el navegador
-├── sampleData.js          # Movimientos de ejemplo
-├── styles.css             # Estilos y temas
-├── components/
-│   ├── Summary.jsx         # Tarjetas de ingresos, gastos y balance
-│   ├── TransactionForm.jsx # Formulario para nuevos movimientos
-│   ├── TransactionList.jsx # Lista de movimientos
-│   └── CategoryChart.jsx   # Gráfico de barras por categoría
-└── utils/
-    └── finance.js          # Cálculos: totales, agrupación, CSV, validación
-tests/
-└── finance.test.js         # Pruebas de las funciones de cálculo
-```
-
-## 🚀 Cómo ejecutarlo
+## Correr en local
 
 ```bash
 git clone https://github.com/edrickamaya1-dotcom/control-gastos.git
@@ -68,25 +31,35 @@ npm install
 npm run dev
 ```
 
-Abre la dirección que muestra la terminal (normalmente **http://localhost:5173**).
+```bash
+npm test        # pruebas de las funciones de cálculo
+npm run build   # build de producción en dist/
+```
 
-| Script | Qué hace |
-|---|---|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Versión optimizada para producción en `dist/` |
-| `npm run preview` | Muestra la versión de producción |
-| `npm test` | Ejecuta las pruebas |
+## Cómo está organizado
 
-## 🔮 Próximas mejoras
+```
+src/
+  App.jsx                  estado principal y armado de la pantalla
+  useLocalStorage.js       hook: como useState, pero guarda el valor en el navegador
+  utils/finance.js         cálculos: totales, agrupar por categoría, CSV y validación
+  components/
+    Summary.jsx            tarjetas de ingresos, gastos y balance
+    TransactionForm.jsx    formulario
+    TransactionList.jsx    lista de movimientos
+    CategoryChart.jsx      gráfico por categoría
+tests/finance.test.js
+```
 
-- Presupuestos mensuales por categoría con alertas
-- Gráfico de evolución mes a mes
-- Sincronizar los datos con una API y una base de datos
+Los cálculos están en `utils/finance.js` como funciones puras, separadas de los componentes.
+Por eso se pueden probar con `node --test` sin montar React ni un navegador.
 
-## 📄 Licencia
+## Ideas para después
 
-[MIT](LICENSE)
+- Presupuesto mensual por categoría con aviso al pasarse
+- Gráfico de la evolución mes a mes
+- Guardar los datos en una API en lugar del navegador
 
----
+## Licencia
 
-Hecho por **Edrick Amaya** · [GitHub](https://github.com/edrickamaya1-dotcom) · [LinkedIn](https://linkedin.com/in/edrick-xavier-amaya-iraheta-5758aa3a1)
+MIT

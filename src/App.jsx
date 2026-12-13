@@ -48,13 +48,13 @@ export default function App() {
     <div className="app" data-theme={theme}>
       <header className="topbar">
         <div className="container topbar__inner">
-          <h1>💰 Mis Finanzas</h1>
+          <h1><span className="logo" aria-hidden="true">$</span> Mis Finanzas</h1>
           <button
             className="btn btn--icon"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             aria-label="Cambiar tema"
           >
-            {theme === 'light' ? '🌙' : '☀️'}
+            {theme === 'light' ? 'Oscuro' : 'Claro'}
           </button>
         </div>
       </header>
@@ -71,8 +71,8 @@ export default function App() {
             </select>
           </label>
           <div className="toolbar__actions">
-            <button className="btn btn--ghost" onClick={exportCSV} disabled={!visible.length}>⬇️ Exportar CSV</button>
-            <button className="btn btn--ghost" onClick={resetData}>🗑️ Reiniciar</button>
+            <button className="btn btn--ghost" onClick={exportCSV} disabled={!visible.length}>Exportar CSV</button>
+            <button className="btn btn--ghost" onClick={resetData}>Borrar todo</button>
           </div>
         </div>
 
