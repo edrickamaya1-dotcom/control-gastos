@@ -1,0 +1,23 @@
+{
+  "name": "control-gastos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App web para controlar ingresos y gastos personales, hecha con React y Vite.",
+  "type": "module",
+  "author": "Edrick Xavier Amaya Iraheta",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}
